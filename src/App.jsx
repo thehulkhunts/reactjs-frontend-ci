@@ -50,7 +50,7 @@ export default function App() {
         </header>
 
         <section className="welcome">
-          <div><p className="eyebrow">FRIDAY, DECEMBER 4</p><h2>Good work starts with a clear view.</h2><p>Track your team's progress and keep delivery moving.</p></div>
+          <div><p className="eyebrow">FRIDAY, DECEMBER 4</p><h2>Good work starts with a clear view.</h2><p>Track your team&apos;s progress and keep delivery moving.</p></div>
           <div className="welcome-art" aria-hidden="true">↗</div>
         </section>
 
