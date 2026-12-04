@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   test-and-build:
@@ -23,8 +24,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          
-
       - name: Install dependencies
         run: npm install --package-lock-only
 
@@ -77,3 +76,14 @@ jobs:
       - name: Stop test container
         if: always()
         run: docker rm -f opsboard-test || true
+
+      - name: login to DockerHub
+        uses: docker/login-action@v2
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+
+      - name: Tag and push Docker image
+        run: |
+          docker tag ${{vars.DOCKERHUB_USERNAME}}/opsboard-frontend:${{ github.sha }} ${{vars.DOCKERHUB_USERNAME}}/opsboard-frontend:latest
+          docker push ${{vars.DOCKERHUB_USERNAME}}/opsboard-frontend:latest
