@@ -24,14 +24,48 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install dependencies
-        run: npm install --package-lock-only
+          cache: "npm"
+
+      # npm ci is preferred over npm install for CI/CD pipelines as it installs dependencies based on the package-lock.json file, ensuring a consistent and reproducible build environment. It also performs a clean installation, removing any existing node_modules folder before installing dependencies, which helps avoid potential issues caused by leftover files or mismatched versions.
 
       - name: install dependencies (full)
-        run: npm ci
+        run: npm ci 
+
+      #eslinting and formatting checks
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Check code formatting
+        run: npm run format:check
+
+      - name: npm audit
+        run: npm audit --audit-level=high
+        continue-on-error: true
 
       - name: Run unit tests
-        run: npm test
+        run: npm run test -- --run
+
+      - name: unit tests coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: react-frontend-coverage-report
+          path: coverage/
+
+      # static application security testing (SAST) 
+
+      - name: sonarcloud scan
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+        with:
+          args: >
+            -Dsonar.organization=opsboard
+            -Dsonar.projectKey=opsboard_react-nginx-frontend
+            -Dsonar.sources=src
+            -Dsonar.tests=src
+            -Dsonar.test.inclusions=**/*.test.jsx
+            -Dsonar.exclusions=**/*.test.jsx
 
       - name: Build production frontend
         run: npm run build
@@ -55,6 +89,20 @@ jobs:
 
       - name: Build Docker image
         run: docker build --pull -t opsboard-frontend:${{ github.sha }} .
+
+      - name: trivy scan
+        uses: aquasecurity/trivy-action@v2
+        with:
+          image-ref: opsboard-frontend:${{ github.sha }}
+          format: 'table'
+          exit-code: '0' #use '1' to fail the build on vulnerabilities, '0' to continue the build even if vulnerabilities are found
+          severity: 'CRITICAL,HIGH'
+
+      - name: trivy report
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-report
+          path: trivy-report.html
 
       - name: Start container
         run: docker run -d --name opsboard-test -p 8080:80 opsboard-frontend:${{ github.sha }}
