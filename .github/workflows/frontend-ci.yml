@@ -46,7 +46,7 @@ jobs:
         run: npm run test -- --run
 
       - name: unit tests coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: react-frontend-coverage-report
           path: coverage/
@@ -71,7 +71,7 @@ jobs:
         run: npm run build
 
       - name: Upload production build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: react-frontend-dist
           path: dist/
@@ -103,7 +103,7 @@ jobs:
          severity: CRITICAL,HIGH
 
       - name: trivy report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trivy-report
           path: trivy-report.html
