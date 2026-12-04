@@ -60,7 +60,7 @@ jobs:
 
         with:
           args: >
-            -Dsonar.organization=VinayJadhav
+            -Dsonar.organization=Vinay Jadhav
             -Dsonar.projectKey=thehulkhunts
             -Dsonar.sources=src
             -Dsonar.tests=src
