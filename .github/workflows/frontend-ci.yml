@@ -128,5 +128,5 @@ jobs:
 
       - name: Tag and push Docker image
         run: |
-          docker tag opsboard-frontend:${{ github.sha }} ${{vars.DOCKERHUB_USERNAME}}/opsboard-frontend:v1.0.0 
+          docker tag opsboard-frontend:${{ github.sha }} ${{vars.DOCKERHUB_USERNAME}}/opsboard-frontend:v1.1.0 
           docker push ${{vars.DOCKERHUB_USERNAME}}/opsboard-frontend:v1.1.0
