@@ -26,7 +26,10 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --package-lock-only
+
+      - name: install dependencies (full)
+        run: npm ci
 
       - name: Run unit tests
         run: npm test
