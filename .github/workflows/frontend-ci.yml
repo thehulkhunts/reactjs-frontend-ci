@@ -90,13 +90,17 @@ jobs:
       - name: Build Docker image
         run: docker build --pull -t opsboard-frontend:${{ github.sha }} .
 
-      - name: trivy scan
-        uses: aquasecurity/trivy-action@v2
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: opsboard-frontend:${{ github.sha }}
-          format: 'table'
-          exit-code: '0' #use '1' to fail the build on vulnerabilities, '0' to continue the build even if vulnerabilities are found
-          severity: 'CRITICAL,HIGH'
+         scan-type: image
+         image-ref: opsboard-frontend:${{ github.sha }}
+         format: table
+         exit-code: '0' #exit code 0 means the action will not fail even if vulnerabilities are found. This allows the workflow to continue and generate a report for review.
+         output: trivy-report.html
+         ignore-unfixed: true
+         vuln-type: os,library
+         severity: CRITICAL,HIGH
 
       - name: trivy report
         uses: actions/upload-artifact@v4
