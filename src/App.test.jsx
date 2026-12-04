@@ -19,11 +19,25 @@ describe("OpsBoard dashboard", () => {
     expect(screen.queryByText("Review frontend pull request")).not.toBeInTheDocument();
   });
 
-  it("marks a task as completed and updates the summary", async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await user.click(screen.getByRole("button", { name: "Complete Review frontend pull request" }));
-    expect(screen.getByText("✓ Done")).toBeInTheDocument();
-    expect(screen.getByText("50%")).toBeInTheDocument();
-  });
+
+it("marks a task as completed and updates the summary", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  // Initially, two tasks are completed
+  expect(screen.getAllByText("✓ Done")).toHaveLength(2);
+
+  // Complete another task
+  await user.click(
+    screen.getByRole("button", {
+      name: "Complete Review frontend pull request"
+    })
+  );
+
+  // Now three tasks should be completed
+  expect(screen.getAllByText("✓ Done")).toHaveLength(3);
+
+  // Completion rate should be 75%
+  expect(screen.getByText("75%")).toBeInTheDocument();
+});
 });
