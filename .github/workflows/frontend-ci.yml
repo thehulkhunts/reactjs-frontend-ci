@@ -37,21 +37,7 @@ jobs:
 
       - name: Check code formatting
         run: npm run format:write
-
-      - name: Commit Prettier changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add .
-
-          if ! git diff --cached --quiet; then
-            git commit -m "Format source files with Prettier"
-            git push
-          else
-            echo "No formatting changes"
-          fi
-
+        
       - name: npm audit
         run: npm audit --audit-level=high
         continue-on-error: true
