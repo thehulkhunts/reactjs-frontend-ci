@@ -23,7 +23,7 @@ describe("OpsBoard dashboard", () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(screen.getByRole("button", { name: "Complete Review frontend pull request" }));
-    expect(screen.getByText("Done")).toBeInTheDocument();
+    expect(screen.getByText("✓ Done")).toBeInTheDocument();
     expect(screen.getByText("50%")).toBeInTheDocument();
   });
 });
