@@ -17,7 +17,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Nginx runtime
-FROM nginx:1.27-alpine AS runtime
+FROM nginx:1.29-alpine AS runtime
 
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
